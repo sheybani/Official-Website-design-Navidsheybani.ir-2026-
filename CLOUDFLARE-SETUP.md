@@ -1,4 +1,4 @@
-# Cloudflare Pages — Portfolio V1 launch guide
+# Cloudflare Pages — Portfolio deployment guide
 
 This is a static website for **Cloudflare Pages Direct Upload**. It needs no build process, Worker runtime, Wrangler config, web server, database, or origin pool. The release ZIP has `index.html` at its root and intentionally contains no `wrangler.toml`, `wrangler.json`, or `wrangler.jsonc`.
 
@@ -96,3 +96,8 @@ This is a **Pages** project, so the Pages command is `npx wrangler pages deploy 
 ## Scroll stability / geometry notes
 
 The story chapters and career cards use native document flow. ScrollTrigger only observes sections and animates reveal states; it does not pin sections or create multi-thousand-pixel scroll tracks. The page wrapper is not skewed during scroll. The ambient Three.js objects are triangular meshes around a Valknut-inspired central emblem.
+
+
+## GitHub publication gate
+
+Follow `GITHUB-SAFETY-POLICY.md`, `SECURITY.md`, and `AGENTS.md` before committing or publishing. A successful Git push is not proof of deployment. Keep the existing production deployment available until the complete source tree is restored, the Git-connected preview is checked, and all language routes and assets pass review.
