@@ -1,4 +1,8 @@
-# Navid Sheybani — Portfolio V1
+# Navid Sheybani — Official Website
+
+**Repository:** `sheybani/Official-Website-design-Navidsheybani.ir-2026-`  
+**Prepared source release:** `v1.3.1` (not yet merged or deployed)  
+**Website:** https://navidsheybani.ir
 
 A bilingual static portfolio for Cloudflare Pages Direct Upload. No build step or Wrangler configuration is required. The root page is a language gateway; English and Persian are on separate routes.
 
@@ -42,3 +46,9 @@ Confirm that `navidsheybani.ir` is the correct domain and that you control its r
 This repository is a static Cloudflare Pages site. In Cloudflare, create a **new** Pages project using **Connect to Git** and select this repository. Set the production branch to `main`, framework preset to `None`, build command to empty, and build output directory to `/` (the repository root). Do not add `wrangler.toml` or a build step for this static release. Keep the current Direct Upload deployment available until the Git-connected preview is verified.
 
 The `.gitignore` excludes local environment files, Wrangler state, and dependency directories. Never commit API tokens, `.env` files, or Cloudflare credentials.
+
+## GitHub publication and code safety
+
+Before creating, editing, running, committing, or publishing code, read [GITHUB-SAFETY-POLICY.md](GITHUB-SAFETY-POLICY.md), [SECURITY.md](SECURITY.md), and [AGENTS.md](AGENTS.md). These rules apply across Navid-owned repositories, especially Python, automation, and security-research projects. Python and legitimate dual-use research are not prohibited by default; the key requirements are lawful purpose, authorized scope, safe defaults, transparent behavior, and compliance with GitHub's current policies. Never evade an account restriction or bypass a secret-protection block. For restricted accounts, use GitHub's official appeal process.
+
+This branch is a policy update, not the complete 1.3.1 source restoration. Do not connect it to production Cloudflare Pages until the complete website source tree has been restored and reviewed.
