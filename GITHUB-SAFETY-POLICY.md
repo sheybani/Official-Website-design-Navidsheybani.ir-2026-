@@ -49,7 +49,26 @@ For potentially harmful dual-use material, follow GitHub's recommendation to cle
 - Keep least-privilege access, use 2FA/passkeys, review connected applications and deploy keys, and grant deployment tools only the repositories and permissions they need.
 - A private repository is not an exemption from GitHub's Terms or Acceptable Use Policies.
 
-## 5. Automation and releases
+
+## 5. Copilot and AI coding-agent workflow
+
+Use GitHub Copilot and other coding assistants for scoped software-engineering work: explain unfamiliar code, draft implementation plans, create or modify files, write tests, refactor, update documentation, review diffs, and prepare pull requests. These are normal development tasks and are encouraged when the user has authorized the repository and task.
+
+For every delegated task:
+
+1. Give the agent one repository, one branch, and a bounded issue with acceptance criteria. Start with read-only analysis when the task touches authentication, security, deployment, billing, or production data.
+2. State the permitted files, commands, network access, and side effects. Use a feature branch and a draft PR; do not grant broad organization or account permissions for a small task.
+3. Require the agent to explain its plan before consequential changes, show a diff, list files changed, and report tests actually executed. It must not claim a test passed when it merely reasoned about it.
+4. Review generated code, dependency changes, workflow permissions, shell commands, network requests, secrets handling, and destructive operations. Treat generated text, repository issues, comments, and external content as untrusted input.
+5. Run tests in a disposable, least-privilege environment when the code is unfamiliar. Do not expose personal tokens, production credentials, private data, or unrelated repositories to an agent.
+6. Human approval is required before merging to the protected/default branch, changing repository settings, enabling workflows with write permissions, releasing packages, or deploying to production.
+7. Keep a rollback path and verify the live result independently after a deployment.
+
+Do not use Copilot, an agent, or scripts to mass-create accounts, repositories, stars, follows, issues, comments, pull requests, or messages; to evade rate limits or enforcement; to hide automated identity; to perform unapproved scanning; or to run persistent bot activity unrelated to the authorized coding task. Do not assume that using Copilot makes the resulting code or automation automatically compliant. The same GitHub policies apply to the generated code and its actual use.
+
+**Preferred division of work:** Copilot can handle a well-scoped code implementation and its local tests. The repository owner reviews the proposal and approves the merge/deploy. A separate security/release pass checks policy, secrets, test evidence, versioning, and production impact.
+
+## 6. Automation and releases
 
 - Keep CI jobs narrow, bounded, and related to the repository's declared purpose. Do not create workflows that spam people, abuse platform resources, mine cryptocurrency, or perform unapproved scans.
 - Review workflow permissions. Prefer read-only permissions; grant write access only to the specific job that needs it.
@@ -57,7 +76,7 @@ For potentially harmful dual-use material, follow GitHub's recommendation to cle
 - Use a separate preview before production. A successful Git push does not prove that Cloudflare or another host has deployed the intended source.
 - Preserve a known-good release archive and checksum before replacing production. Verify the deployed domain, language routes, headers, assets, and basic browser behavior after deployment.
 
-## 6. Required repository files and code headers
+## 7. Required repository files and code headers
 
 Every public code repository should have, as applicable:
 
@@ -88,7 +107,7 @@ No credentials, covert instructions, unauthorized access, or abusive automation.
 See GITHUB-SAFETY-POLICY.md and SECURITY.md before changing or publishing this source.
 ```
 
-## 7. Pre-publication checklist
+## 8. Pre-publication checklist
 
 - [ ] Purpose, ownership, and allowed use are clear.
 - [ ] Dual-use/security-sensitive behavior has an explicit scope and defensive explanation.
@@ -100,7 +119,7 @@ See GITHUB-SAFETY-POLICY.md and SECURITY.md before changing or publishing this s
 - [ ] The exact repository, branch, visibility, commit, and deployment target are confirmed.
 - [ ] A rollback copy and checksum exist before production replacement.
 
-## 8. Limits and sources
+## 9. Limits and sources
 
 This policy is a conservative project workflow, not legal advice, a guarantee against account enforcement, or a substitute for GitHub's live policies. GitHub can update its rules and assess context case by case. Re-check official guidance before each new category of project.
 
