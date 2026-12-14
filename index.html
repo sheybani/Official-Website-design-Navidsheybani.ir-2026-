@@ -1,64 +1,283 @@
 <!doctype html>
-<html lang="en">
+<html lang="fa" dir="rtl">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <meta name="theme-color" content="#020306" />
-  <meta name="description" content="Navid Sheybani — applied AI, content strategy, software engineering and creative systems. English and Persian portfolio." />
-  <link rel="canonical" href="https://navidsheybani.ir/" />
-  <link rel="alternate" hreflang="en" href="https://navidsheybani.ir/en/" />
-  <link rel="alternate" hreflang="fa" href="https://navidsheybani.ir/fa/" />
-  <link rel="alternate" hreflang="x-default" href="https://navidsheybani.ir/" />
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="Navid Sheybani — English / فارسی" />
-  <meta property="og:description" content="Applied AI, content strategy, software engineering and creative systems. English and Persian portfolio." />
-  <meta property="og:url" content="https://navidsheybani.ir/" />
-  <title>Navid Sheybani — English / فارسی</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Syne:wght@700;800&family=Vazirmatn:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/intro.css?v=1.2.1" />
-  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=1.2.1" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f6f9fd">
+  <meta name="description" content="وب‌سایت رسمی نوید شیبانی؛ هوش مصنوعی کاربردی، استراتژی محتوا، مهندسی نرم‌افزار و سیستم‌های دیجیتال.">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://navidsheybani.ir/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="نوید شیبانی | از ایده تا سیستم‌های هوشمند">
+  <meta property="og:description" content="هوش مصنوعی کاربردی، استراتژی محتوا و مهندسی نرم‌افزار؛ با تمرکز بر راهکارهای واقعی و قابل اجرا.">
+  <meta property="og:url" content="https://navidsheybani.ir/">
+  <title>نوید شیبانی | هوش مصنوعی، استراتژی و مهندسی</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--ink:#102b46;--muted:#63778d;--blue:#2788c9;--blue2:#68b6e6;--navy:#12395d;--line:#e1eaf2;--paper:#f6f9fd;--white:#fff;--mint:#e9f6f4;--warm:#fff8ec;--shadow:0 18px 55px rgba(28,66,101,.09);--radius:24px;--max:1180px}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:92px}
+    body{margin:0;background:var(--paper);color:var(--ink);font-family:"Vazirmatn",sans-serif;line-height:1.9;overflow-x:hidden}
+    a{color:inherit;text-decoration:none}
+    button{font:inherit}
+    ::selection{background:#cdeaff;color:var(--navy)}
+    .skip{position:absolute;top:-60px;right:16px;z-index:1000;background:var(--navy);color:white;padding:8px 16px;border-radius:10px}.skip:focus{top:12px}
+    .progress{position:fixed;top:0;right:0;z-index:1000;height:3px;width:0;background:linear-gradient(90deg,var(--blue),#79c6c1)}
+    .shell{width:min(var(--max),calc(100% - 44px));margin-inline:auto}
+    .topbar{position:sticky;top:0;z-index:100;background:rgba(246,249,253,.86);backdrop-filter:blur(18px);border-bottom:1px solid rgba(221,232,242,.8)}
+    .nav{height:78px;display:flex;align-items:center;justify-content:space-between;gap:22px}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:-.5px;white-space:nowrap}
+    .mark{width:40px;height:40px;border-radius:14px;display:grid;place-items:center;color:white;font-family:Inter,sans-serif;font-size:14px;background:linear-gradient(145deg,#3aa1df,#143e67);box-shadow:0 8px 20px rgba(39,136,201,.22);direction:ltr}
+    .brand small{display:block;color:var(--muted);font-size:10px;font-weight:500;letter-spacing:1.1px;line-height:1.2}
+    .navlinks{display:flex;align-items:center;gap:25px;font-size:13px;color:#516981}
+    .navlinks a{transition:color .2s}.navlinks a:hover{color:var(--blue)}
+    .navright{display:flex;align-items:center;gap:10px}
+    .langlink{border:1px solid var(--line);background:white;border-radius:999px;padding:8px 13px;font-size:12px;font-weight:700;direction:ltr}
+    .menu{display:none;border:1px solid var(--line);background:white;color:var(--ink);border-radius:12px;width:42px;height:42px}
+    .hero{position:relative;padding:84px 0 74px;overflow:hidden}
+    .hero:before{content:"";position:absolute;width:580px;height:580px;left:-190px;top:-240px;border-radius:50%;background:radial-gradient(circle,rgba(121,197,231,.22),transparent 68%);pointer-events:none}
+    .hero:after{content:"";position:absolute;width:430px;height:430px;right:-210px;bottom:-220px;border-radius:50%;background:radial-gradient(circle,rgba(119,198,186,.16),transparent 68%);pointer-events:none}
+    .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:65px;position:relative;z-index:1}
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;border:1px solid #dceaf5;background:rgba(255,255,255,.78);padding:7px 13px;border-radius:999px;color:#49718f;font-size:11px;font-weight:700}
+    .dot{width:7px;height:7px;background:#56b4a6;border-radius:50%;box-shadow:0 0 0 5px rgba(86,180,166,.12)}
+    h1{font-size:clamp(37px,5vw,67px);line-height:1.35;letter-spacing:-1.7px;margin:24px 0 16px;font-weight:900}
+    h1 em{font-style:normal;color:var(--blue)}
+    .hero-copy{font-size:16px;color:#5b7187;max-width:610px;margin:0}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:29px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:12px 20px;border-radius:14px;font-size:13px;font-weight:800;border:1px solid transparent;transition:transform .2s,box-shadow .2s,background .2s}
+    .btn:hover{transform:translateY(-3px)}
+    .primary{background:linear-gradient(135deg,#318fce,#1c5d94);color:#fff;box-shadow:0 12px 25px rgba(39,136,201,.2)}
+    .secondary{background:#fff;border-color:var(--line);color:var(--navy)}
+    .micro{display:flex;align-items:center;gap:17px;margin-top:28px;color:#7b8da0;font-size:11px}
+    .micro span{display:flex;align-items:center;gap:6px}
+    .showcase{position:relative;min-height:440px;display:grid;place-items:center}
+    .orb{position:absolute;width:340px;height:340px;border-radius:50%;border:1px solid rgba(78,151,198,.18);background:radial-gradient(circle at 35% 28%,#fff 0,#eaf5fc 45%,#deedf7 100%);box-shadow:inset 0 0 55px rgba(255,255,255,.9),0 35px 75px rgba(41,99,143,.10)}
+    .orb:before,.orb:after{content:"";position:absolute;border:1px solid rgba(47,132,187,.2);border-radius:50%;inset:27px;transform:rotate(-25deg) scaleX(1.5)}
+    .orb:after{inset:57px;transform:rotate(55deg) scaleX(1.55)}
+    .core{position:absolute;width:145px;height:145px;border-radius:38px;display:grid;place-items:center;background:linear-gradient(145deg,#1d5c91,#398fc7);color:#fff;font-family:Inter,sans-serif;font-size:38px;font-weight:800;direction:ltr;box-shadow:0 24px 48px rgba(23,80,128,.27);transform:rotate(-8deg)}
+    .float-card{position:absolute;background:rgba(255,255,255,.94);border:1px solid #e1ebf3;border-radius:17px;padding:12px 16px;box-shadow:var(--shadow);font-size:11px;color:#5b7187;backdrop-filter:blur(10px)}
+    .float-card b{display:block;color:var(--ink);font-size:13px;margin-bottom:2px}
+    .fc1{top:54px;right:0}.fc2{bottom:55px;left:0}.fc3{bottom:7px;right:30px}
+    .section{padding:82px 0}
+    .section-head{display:flex;align-items:end;justify-content:space-between;gap:30px;margin-bottom:32px}
+    .kicker{font-size:11px;color:var(--blue);font-weight:900;letter-spacing:.7px}
+    h2{font-size:clamp(25px,3vw,38px);line-height:1.45;margin:7px 0 0;letter-spacing:-.7px}
+    .section-intro{max-width:490px;color:var(--muted);font-size:13px;margin:0}
+    .expertise{background:#fff;border-block:1px solid var(--line)}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:25px;min-height:220px;transition:transform .25s,box-shadow .25s,border-color .25s}
+    .card:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:#c6deef}
+    .iconbox{width:45px;height:45px;border-radius:15px;display:grid;place-items:center;background:#eaf5fc;color:#267bb5;font-size:20px;margin-bottom:17px}
+    .card h3{font-size:17px;margin:0 0 8px}
+    .card p{font-size:12px;color:var(--muted);margin:0}
+    .tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}
+    .tag{font-size:10px;color:#56748e;background:#f1f6fa;border-radius:999px;padding:4px 9px}
+    .split{display:grid;grid-template-columns:.85fr 1.15fr;gap:55px;align-items:start}
+    .about-panel{background:linear-gradient(145deg,#143f65,#0c2b49);color:#fff;border-radius:28px;padding:32px;position:relative;overflow:hidden;min-height:290px}
+    .about-panel:after{content:"NS";position:absolute;left:-15px;bottom:-66px;font:900 190px Inter,sans-serif;color:rgba(255,255,255,.055);direction:ltr}
+    .about-panel h3{font-size:25px;margin:0 0 12px}
+    .about-panel p{font-size:13px;color:#c8d9e8;max-width:390px}
+    .about-panel .mini-line{height:3px;width:46px;border-radius:4px;background:#6bc1d4;margin-bottom:24px}
+    .principles{display:grid;gap:15px}
+    .principle{display:grid;grid-template-columns:40px 1fr;gap:13px;padding-bottom:15px;border-bottom:1px solid var(--line)}
+    .num{width:36px;height:36px;border-radius:12px;background:#eaf5fc;color:#2a82bd;display:grid;place-items:center;font:700 12px Inter,sans-serif}
+    .principle b{font-size:14px}.principle p{margin:3px 0 0;font-size:12px;color:var(--muted)}
+    .projects{background:#eef4f8}
+    .project-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .project{border-radius:22px;padding:23px;background:#fff;border:1px solid #e1eaf1;min-height:208px;display:flex;flex-direction:column}
+    .project .status{font-size:10px;color:#418b83;background:#eaf6f2;border-radius:999px;padding:4px 9px;align-self:flex-start}
+    .project h3{font-size:17px;margin:16px 0 6px}.project p{font-size:12px;color:var(--muted);margin:0 0 16px}
+    .project a{font-size:11px;font-weight:800;color:var(--blue);margin-top:auto}
+    .tools-wrap{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+    .tool{border:1px solid var(--line);border-radius:20px;padding:19px;background:#fff;display:flex;gap:15px;align-items:flex-start}
+    .tool .iconbox{flex:0 0 43px;margin:0}
+    .tool h3{font-size:14px;margin:0 0 4px}.tool p{margin:0;color:var(--muted);font-size:11px}
+    .shop{background:linear-gradient(110deg,#e9f5fb,#f1f8f7);border-block:1px solid #dfeaf0}
+    .shop-card{display:flex;align-items:center;justify-content:space-between;gap:30px;background:rgba(255,255,255,.8);border:1px solid #dce9f0;padding:32px;border-radius:25px}
+    .shop-card h2{margin:0 0 8px}.shop-card p{margin:0;color:var(--muted);font-size:13px;max-width:620px}
+    .shop-stamp{width:88px;height:88px;flex:0 0 88px;border-radius:28px;background:#fff;display:grid;place-items:center;color:var(--blue);font-size:32px;box-shadow:var(--shadow)}
+    .global{padding:40px 0}
+    .global-card{display:flex;align-items:center;justify-content:space-between;gap:25px;background:#fff;border:1px solid var(--line);border-radius:23px;padding:24px 28px}
+    .global-card small{color:var(--muted);font-size:10px}.global-card h3{margin:3px 0;font-size:18px}.global-card p{margin:0;color:var(--muted);font-size:12px}
+    .contact{background:#fff;border-top:1px solid var(--line)}
+    .contact-box{display:flex;align-items:center;justify-content:space-between;gap:25px;background:var(--paper);border:1px solid var(--line);border-radius:25px;padding:28px}
+    .contact-box h2{font-size:26px}.contact-box p{color:var(--muted);font-size:12px;margin:5px 0 0}
+    footer{padding:28px 0 36px;color:#7b8da0;font-size:11px}
+    .foot{display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .footlinks{display:flex;gap:18px;flex-wrap:wrap}
+    .to-top{position:fixed;left:22px;bottom:22px;z-index:90;width:48px;height:48px;border:0;border-radius:16px;background:#173f64;color:#fff;box-shadow:0 12px 28px rgba(16,43,70,.22);font-size:21px;opacity:0;pointer-events:none;transform:translateY(12px);transition:.25s}
+    .to-top.show{opacity:1;pointer-events:auto;transform:translateY(0)}
+    .reveal{opacity:0;transform:translateY(22px);transition:opacity .65s,transform .65s}.reveal.visible{opacity:1;transform:translateY(0)}
+    :focus-visible{outline:3px solid #78bde5;outline-offset:3px}
+    @media(max-width:900px){.hero-grid{gap:20px}.showcase{min-height:370px}.orb{width:290px;height:290px}.navlinks{gap:13px}.cards,.project-grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:680px){.shell{width:min(var(--max),calc(100% - 30px))}.nav{height:68px}.menu{display:grid;place-items:center}.navlinks{display:none;position:absolute;top:68px;right:15px;left:15px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:15px;box-shadow:var(--shadow);flex-direction:column;align-items:stretch;gap:0}.navlinks.open{display:flex}.navlinks a{padding:9px 6px;border-bottom:1px solid #f0f4f7}.navlinks a:last-child{border:0}.navright{gap:7px}.langlink{font-size:10px;padding:7px 10px}.hero{padding:55px 0 42px}.hero-grid{grid-template-columns:1fr}.hero-copy{font-size:14px}.showcase{min-height:320px;order:-1}.orb{width:250px;height:250px}.core{width:110px;height:110px;border-radius:30px;font-size:30px}.fc1{top:22px;right:0}.fc2{bottom:30px;left:0}.fc3{bottom:0;right:25px}.section{padding:58px 0}.section-head{display:block}.section-intro{margin-top:12px}.cards,.project-grid{grid-template-columns:1fr}.card{min-height:unset}.split{grid-template-columns:1fr;gap:24px}.tools-wrap{grid-template-columns:1fr}.shop-card,.global-card,.contact-box{align-items:flex-start;flex-direction:column}.shop-stamp{width:65px;height:65px;flex-basis:65px;border-radius:22px}.foot{align-items:flex-start;flex-direction:column}.to-top{left:15px;bottom:15px}.about-panel{min-height:240px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
+  </style>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Person","name":"Navid Sheybani","url":"https://navidsheybani.ir/","jobTitle":["AI Strategist","AI Engineer","Content Strategist"],"knowsAbout":["Applied artificial intelligence","AI strategy","Software engineering","Content strategy","Technical SEO","Workflow automation"]}
+  </script>
 </head>
 <body>
-  <div class="preloader" id="preloader" aria-label="Loading portfolio">
-    <div class="loader-mark">NS<span>.</span></div>
-    <div class="loader-label">INITIALIZING EXPERIENCE <b> / 100</b></div>
-    <div class="loader-track"><span></span></div>
-  </div>
-  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
-  <div class="grid-noise"></div>
+  <a class="skip" href="#main">رفتن به محتوای اصلی</a>
+  <div class="progress" id="progress"></div>
   <header class="topbar">
-    <a class="wordmark" href="./" aria-label="Navid Sheybani home">NAVID<span>.</span>SHEYBANI</a>
-    <span class="top-index">PERSONAL PORTFOLIO <i>•</i> 2026</span>
-  </header>
-  <main class="intro-wrap">
-    <div class="eyebrow"><span class="pulse"></span> APPLIED AI / DIGITAL STRATEGY / ENGINEERING</div>
-    <h1>Ideas into <em>intelligent</em><br />systems.<span class="intro-fa-title" lang="fa" dir="rtl">از ایده تا سیستم‌های هوشمند</span></h1>
-    <p class="lead">A connected view of strategy, technology and creative work — built to make complexity useful.<span class="intro-fa-lead" lang="fa" dir="rtl">نگاهی یکپارچه به راهبرد، فناوری و خلاقیت؛ برای تبدیل پیچیدگی به راهکارهای کاربردی.</span></p>
-    <div class="language-label"><span>SELECT YOUR LANGUAGE <span lang="fa" dir="rtl">زبان مورد نظر را انتخاب کنید</span></span><span>01 — 02</span></div>
-    <div class="language-grid">
-      <aside class="language-card english-card">
-        <div class="card-top"><span class="card-code">LANG / 01</span><span class="card-orbit">EN</span></div>
-        <div class="language-content">
-          <div class="language-native">English</div>
-          <h2>Explore the system.</h2>
-          <p>Applied AI, knowledge systems, digital growth and full-stack engineering.</p>
-          <a class="enter-link" href="en/" aria-label="Enter English portfolio">ENTER PORTFOLIO <span>↗</span></a>
-        </div>
-      </aside>
-      <aside class="language-card persian-card" lang="fa" dir="rtl">
-        <div class="card-top"><span class="card-code">زبان / ۰۲</span><span class="card-orbit">فا</span></div>
-        <div class="language-content">
-          <div class="language-native">فارسی</div>
-          <h2>به دنیای سیستم‌ها وارد شوید.</h2>
-          <p>هوش مصنوعی کاربردی، سیستم‌های دانشی، رشد دیجیتال و مهندسی نرم‌افزار.</p>
-          <a class="enter-link" href="fa/" aria-label="ورود به نمونه‌کار فارسی">ورود به نمونه‌کار <span>↖</span></a>
-        </div>
-      </aside>
+    <div class="shell nav">
+      <a class="brand" href="#home" aria-label="صفحه اصلی نوید شیبانی">
+        <span class="mark">NS</span>
+        <span>نوید شیبانی<small>راهبرد · فناوری · سیستم‌های هوشمند</small></span>
+      </a>
+      <nav class="navlinks" id="navlinks" aria-label="ناوبری اصلی">
+        <a href="#expertise">حوزه‌ها</a><a href="#about">درباره من</a><a href="#projects">پروژه‌ها</a><a href="#tools">ابزارها</a><a href="#shop">فروشگاه</a><a href="#contact">ارتباط</a>
+      </nav>
+      <div class="navright">
+        <a class="langlink" href="https://navid.win/" lang="en" dir="ltr">Global / EN ↗</a>
+        <button class="menu" id="menu" aria-label="باز کردن منو" aria-expanded="false" aria-controls="navlinks">☰</button>
+      </div>
     </div>
-    <div class="intro-foot"><span>STRATEGY × TECHNOLOGY × CREATIVE SYSTEMS</span><span>TEHRAN / WORKING GLOBALLY</span></div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="home">
+      <div class="shell hero-grid">
+        <div class="hero-text reveal">
+          <div class="eyebrow"><span class="dot"></span> هوش مصنوعی کاربردی · استراتژی دیجیتال · مهندسی</div>
+          <h1>ایده‌ها را به<br><em>سیستم‌های هوشمند</em><br>تبدیل می‌کنیم.</h1>
+          <p class="hero-copy">من نوید شیبانی هستم؛ در نقطه تلاقی راهبرد، فناوری و محتوا کار می‌کنم. تمرکزم بر تبدیل مسئله‌های پیچیده به راهکارهای روشن، قابل اجرا و قابل سنجش است.</p>
+          <div class="hero-actions">
+            <a class="btn primary" href="#expertise">با حوزه‌های کاری آشنا شوید <span>←</span></a>
+            <a class="btn secondary" href="#projects">مرور پروژه‌ها <span>↗</span></a>
+          </div>
+          <div class="micro"><span>◈ رویکرد مسئله‌محور</span><span>◈ از ایده تا اجرا</span><span>◈ یادگیری مستمر</span></div>
+        </div>
+        <div class="showcase reveal" aria-label="نمای مفهومی از پیوند راهبرد و فناوری">
+          <div class="orb"></div><div class="core">NS</div>
+          <div class="float-card fc1"><b>AI Strategy</b>از انتخاب مسئله تا نقشه راه</div>
+          <div class="float-card fc2"><b>Engineering</b>یکپارچه‌سازی و خودکارسازی</div>
+          <div class="float-card fc3"><b>Content Systems</b>دانش، تجربه و رشد دیجیتال</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section expertise" id="expertise">
+      <div class="shell">
+        <div class="section-head reveal">
+          <div><div class="kicker">حوزه‌های تخصصی</div><h2>سه مسیر، یک نگاه سیستمی</h2></div>
+          <p class="section-intro">به‌جای فهرست بلند خدمات عمومی، روی حوزه‌هایی تمرکز می‌کنیم که می‌توانند به هم متصل شوند و ارزش عملی ایجاد کنند.</p>
+        </div>
+        <div class="cards">
+          <article class="card reveal"><div class="iconbox">✳</div><h3>راهبرد و پیاده‌سازی هوش مصنوعی</h3><p>شناخت مسئله، ارزیابی آمادگی، طراحی موارد کاربرد، انتخاب ابزار و تدوین مسیر استقرار مسئولانه هوش مصنوعی.</p><div class="tags"><span class="tag">AI Strategy</span><span class="tag">LLM Integration</span><span class="tag">AI Governance</span></div></article>
+          <article class="card reveal"><div class="iconbox">⌘</div><h3>مهندسی و سیستم‌های دیجیتال</h3><p>ساخت نمونه‌های کاربردی، اتصال مدل‌ها و سرویس‌ها، اتوماسیون فرایندها و تبدیل گردش‌کارهای دستی به سیستم‌های قابل نگهداری.</p><div class="tags"><span class="tag">Automation</span><span class="tag">Python</span><span class="tag">APIs</span></div></article>
+          <article class="card reveal"><div class="iconbox">◉</div><h3>استراتژی محتوا و رشد دیجیتال</h3><p>معماری محتوا، سئو فنی، طراحی سیستم انتشار و سنجش عملکرد؛ با پیوند میان نیاز مخاطب و هدف کسب‌وکار.</p><div class="tags"><span class="tag">Content Strategy</span><span class="tag">SEO</span><span class="tag">Analytics</span></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="shell split">
+        <div class="about-panel reveal"><div class="mini-line"></div><div class="kicker" style="color:#8bd0e5">نگاه من</div><h3>فناوری زمانی ارزشمند است که مسئله‌ای واقعی را حل کند.</h3><p>ترکیب تفکر راهبردی، تجربه محتوا و توان فنی کمک می‌کند از ایده‌های پراکنده به فرایندها و محصولات منسجم برسیم؛ بدون پیچیدگی غیرضروری.</p></div>
+        <div class="reveal"><div class="kicker">رویکرد کاری</div><h2>شفافیت در مسئله؛ دقت در اجرا</h2><p class="section-intro" style="margin-top:12px">هر پروژه با فهم زمینه و محدودیت‌ها شروع می‌شود، نه با انتخاب عجولانه ابزار.</p>
+          <div class="principles" style="margin-top:24px">
+            <div class="principle"><div class="num">01</div><div><b>شناخت و صورت‌بندی مسئله</b><p>هدف، مخاطب، داده‌های در دسترس و محدودیت‌ها را روشن می‌کنیم.</p></div></div>
+            <div class="principle"><div class="num">02</div><div><b>طراحی راهکار قابل اجرا</b><p>راهکار را متناسب با منابع، ریسک، هزینه و توان نگهداری انتخاب می‌کنیم.</p></div></div>
+            <div class="principle"><div class="num">03</div><div><b>آزمون، سنجش و بهبود</b><p>با معیارهای مشخص یاد می‌گیریم و به‌جای پیچیده‌تر کردن سیستم، آن را بهتر می‌کنیم.</p></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section projects" id="projects">
+      <div class="shell">
+        <div class="section-head reveal"><div><div class="kicker">پروژه‌ها و آزمایش‌ها</div><h2>ایده‌هایی در مسیر ساخت</h2></div><p class="section-intro">نمونه‌های زیر با وضعیت واقعی خود معرفی می‌شوند؛ پروژه مفهومی، پژوهشی یا در حال توسعه با محصول آماده اشتباه گرفته نمی‌شود.</p></div>
+        <div class="project-grid">
+          <article class="project reveal"><span class="status">پژوهشی / مفهومی</span><h3>TTG · Titan Triangle</h3><p>یادداشت‌ها و کاوش‌هایی در مرز علم، آینده‌پژوهی و ایده‌های اکتشافی.</p><a href="#contact">درباره پروژه ↗</a></article>
+          <article class="project reveal"><span class="status">در حال طراحی</span><h3>Naviverse</h3><p>ایده یک تجربه مسیریابی و اطلاعات مکانی با تمرکز بر داده تازه و گزارش‌های قابل اعتماد.</p><a href="#contact">درباره پروژه ↗</a></article>
+          <article class="project reveal"><span class="status">نمونه اولیه / تحقیق</span><h3>Navid Twin & Living Twin</h3><p>کاوش در مدل‌سازی دانش شخصی و پایش محیطی ساده، با رویکرد مرحله‌ای و کم‌مصرف.</p><a href="#contact">درباره پروژه ↗</a></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="tools">
+      <div class="shell">
+        <div class="section-head reveal"><div><div class="kicker">ابزارها و منابع</div><h2>ابزارهای کوچک برای کارهای واقعی</h2></div><p class="section-intro">این بخش به‌تدریج با ابزارهای فارسی‌زبان و منابع کاربردی تکمیل می‌شود. فعلاً موارد زیر در نقشه راه هستند.</p></div>
+        <div class="tools-wrap">
+          <article class="tool reveal"><div class="iconbox">⌁</div><div><h3>ابزارهای تحلیل محتوا</h3><p>بررسی ساختار محتوا، پوشش موضوعی و چک‌لیست‌های سئوی کاربردی.</p></div></article>
+          <article class="tool reveal"><div class="iconbox">▦</div><div><h3>محاسبه‌گرها و ابزارهای تصمیم‌یار</h3><p>ابزارهای سبک برای محاسبه، مقایسه و روشن‌تر کردن تصمیم‌های روزمره کسب‌وکار.</p></div></article>
+          <article class="tool reveal"><div class="iconbox">⌘</div><div><h3>قالب‌های گردش‌کار هوش مصنوعی</h3><p>الگوهای قابل فهم برای طراحی فرایند، ارزیابی خروجی و کنترل کیفیت.</p></div></article>
+          <article class="tool reveal"><div class="iconbox">◫</div><div><h3>کتابخانه دانش فارسی</h3><p>راهنماها و منابع دسته‌بندی‌شده برای یادگیری و استفاده عملی از فناوری.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section shop" id="shop">
+      <div class="shell shop-card reveal">
+        <div><div class="kicker">فروشگاه دیجیتال</div><h2>دانش و ابزارهای قابل استفاده</h2><p>فروشگاه به‌عنوان یک مسیر مستقل توسعه پیدا می‌کند: قالب‌ها، راهنماها، محصولات دیجیتال و ابزارهای کاربردی. تا زمان آماده شدن محصولات واقعی، این بخش صرفاً معرفی مسیر آینده است.</p></div>
+        <div class="shop-stamp" aria-hidden="true">✧</div>
+      </div>
+    </section>
+
+    <section class="global">
+      <div class="shell global-card reveal">
+        <div><small>GLOBAL PRESENCE · ENGLISH-FIRST</small><h3>نسخه بین‌المللی در navid.win</h3><p>محتوای انگلیسی، نمونه‌کار جهانی و مسیر حرفه‌ای بین‌المللی در یک تجربه مستقل ارائه می‌شود.</p></div>
+        <a class="btn secondary" href="https://navid.win/" lang="en" dir="ltr">Visit navid.win ↗</a>
+      </div>
+    </section>
+
+    <section class="section contact" id="contact">
+      <div class="shell contact-box reveal">
+        <div><div class="kicker">ارتباط و همکاری</div><h2>درباره یک مسئله واقعی صحبت کنیم.</h2><p>برای همکاری در حوزه هوش مصنوعی، مهندسی و استراتژی محتوا، از مسیر حرفه‌ای زیر با من در ارتباط باشید.</p></div>
+        <a class="btn primary" href="https://www.linkedin.com/in/navidsheybani/" target="_blank" rel="noopener noreferrer">پروفایل لینکدین <span>↗</span></a>
+      </div>
+    </section>
   </main>
-  <script src="assets/js/intro.js?v=1.2.1" defer></script>
+
+  <footer><div class="shell foot"><span>© <span id="year"></span> نوید شیبانی · با تمرکز بر راهکارهای کاربردی</span><div class="footlinks"><a href="#home">بازگشت به بالا</a><a href="https://navid.win/" lang="en" dir="ltr">navid.win</a><a href="https://www.linkedin.com/in/navidsheybani/" target="_blank" rel="noopener noreferrer">LinkedIn</a></div></div></footer>
+  <button class="to-top" id="toTop" aria-label="بازگشت به بالای صفحه">↑</button>
+  <script>
+    (() => {
+      const progress = document.getElementById("progress");
+      const topButton = document.getElementById("toTop");
+      const menuButton = document.getElementById("menu");
+      const nav = document.getElementById("navlinks");
+      const year = document.getElementById("year");
+      year.textContent = new Date().getFullYear();
+      const updateScroll = () => {
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        const ratio = max > 0 ? window.scrollY / max : 0;
+        progress.style.width = (ratio * 100) + "%";
+        topButton.classList.toggle("show", window.scrollY > 480);
+      };
+      window.addEventListener("scroll", updateScroll, {passive:true});
+      updateScroll();
+      topButton.addEventListener("click", () => window.scrollTo({top:0,behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"}));
+      menuButton.addEventListener("click", () => {
+        const open = nav.classList.toggle("open");
+        menuButton.setAttribute("aria-expanded", String(open));
+        menuButton.setAttribute("aria-label", open ? "بستن منو" : "باز کردن منو");
+        menuButton.textContent = open ? "×" : "☰";
+      });
+      nav.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
+        nav.classList.remove("open");
+        menuButton.setAttribute("aria-expanded","false");
+        menuButton.setAttribute("aria-label","باز کردن منو");
+        menuButton.textContent = "☰";
+      }));
+      const items = document.querySelectorAll(".reveal");
+      if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        const observer = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        }, {threshold:0.12,rootMargin:"0px 0px -35px 0px"});
+        items.forEach(item => observer.observe(item));
+      } else {
+        items.forEach(item => item.classList.add("visible"));
+      }
+    })();
+  </script>
 </body>
 </html>
