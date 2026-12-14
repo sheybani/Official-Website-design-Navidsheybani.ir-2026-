@@ -234,50 +234,6 @@
 
   <footer><div class="shell foot"><span>© <span id="year"></span> نوید شیبانی · با تمرکز بر راهکارهای کاربردی</span><div class="footlinks"><a href="#home">بازگشت به بالا</a><a href="https://navid.win/" lang="en" dir="ltr">navid.win</a><a href="https://www.linkedin.com/in/navidsheybani/" target="_blank" rel="noopener noreferrer">LinkedIn</a></div></div></footer>
   <button class="to-top" id="toTop" aria-label="بازگشت به بالای صفحه">↑</button>
-  <script>
-    (() => {
-      const progress = document.getElementById("progress");
-      const topButton = document.getElementById("toTop");
-      const menuButton = document.getElementById("menu");
-      const nav = document.getElementById("navlinks");
-      const year = document.getElementById("year");
-      year.textContent = new Date().getFullYear();
-      const updateScroll = () => {
-        const max = document.documentElement.scrollHeight - window.innerHeight;
-        const ratio = max > 0 ? window.scrollY / max : 0;
-        progress.style.width = (ratio * 100) + "%";
-        topButton.classList.toggle("show", window.scrollY > 480);
-      };
-      window.addEventListener("scroll", updateScroll, {passive:true});
-      updateScroll();
-      topButton.addEventListener("click", () => window.scrollTo({top:0,behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"}));
-      menuButton.addEventListener("click", () => {
-        const open = nav.classList.toggle("open");
-        menuButton.setAttribute("aria-expanded", String(open));
-        menuButton.setAttribute("aria-label", open ? "بستن منو" : "باز کردن منو");
-        menuButton.textContent = open ? "×" : "☰";
-      });
-      nav.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
-        nav.classList.remove("open");
-        menuButton.setAttribute("aria-expanded","false");
-        menuButton.setAttribute("aria-label","باز کردن منو");
-        menuButton.textContent = "☰";
-      }));
-      const items = document.querySelectorAll(".reveal");
-      if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        const observer = new IntersectionObserver(entries => {
-          entries.forEach(entry => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add("visible");
-              observer.unobserve(entry.target);
-            }
-          });
-        }, {threshold:0.12,rootMargin:"0px 0px -35px 0px"});
-        items.forEach(item => observer.observe(item));
-      } else {
-        items.forEach(item => item.classList.add("visible"));
-      }
-    })();
-  </script>
+  <script src="/assets/js/site.js" defer></script>
 </body>
 </html>
