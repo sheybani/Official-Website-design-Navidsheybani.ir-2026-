@@ -32,6 +32,10 @@ Extract the ZIP and double-click `index.html` in your browser (or open with VS C
 - The Persian hero tagline “در مقیاس بزرگ.” uses the same Vazirmatn family, weight, and non-italic treatment as the rest of the Persian hero heading.
 - The site uses one native page scroller. The story and career timeline are normal-flow sections: there are no long ScrollTrigger pin scenes, no nested scroll panels, and no wrapper velocity skew. The decorative WebGL geometry uses triangular meshes and a Valknut-inspired mark in the ambient scene; the Fusion Core card uses a single clean upright triangle in both English and Persian.
 
+## Public contact
+
+The separate Navid Sheybani portfolio uses **hi@navidsheybani.ir** as its public email address. navid.win is a separate Naviverse / TTG playground and is not this portfolio. Cloudflare email-forwarding and DNS records are owner-managed; preserve all MX, SPF, DKIM and DMARC records during site or domain changes.
+
 ## Before publishing
 
 Confirm that `navidsheybani.ir` is the correct domain and that you control its registration and DNS. Review public contact details, project dates, client descriptions, and Persian copy. Follow `CLOUDFLARE-SETUP.md`.
