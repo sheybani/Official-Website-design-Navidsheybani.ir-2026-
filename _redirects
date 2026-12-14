@@ -1,2 +1,4 @@
-/english /en/ 301
-/persian /fa/ 301
+/english / 301
+/persian / 301
+/en/* / 301
+/fa/* / 301
