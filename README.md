@@ -1,44 +1,57 @@
-# Navid Sheybani — Portfolio V1
+# Navid Sheybani — Persian-first platform prototype
 
-A bilingual static portfolio for Cloudflare Pages Direct Upload. No build step or Wrangler configuration is required. The root page is a language gateway; English and Persian are on separate routes.
+This feature branch is a Persian-first, RTL, light-theme homepage prototype for **navidsheybani.ir**.
 
-## Project structure
+## Brand architecture
+
+- **navidsheybani.ir** — Persian-first digital platform for local-language professional content, practical tools, learning resources and a future digital shop.
+- **navid.win** — independent English-first global identity, international portfolio and professional work.
+- The domains share one personal identity and visual DNA, but are not translation copies. Cross-link selectively; do not force location-based redirects or duplicate every page.
+
+## Current prototype
+
+- Self-contained Persian RTL landing page at the site root.
+- Light, cool-neutral surface palette with navy and blue brand accents.
+- Responsive navigation with mobile menu.
+- Sticky navigation, scroll-progress indicator, lightweight reveal animation and animated back-to-top control.
+- Reduced-motion support, keyboard focus styles and semantic sections.
+- SEO description, canonical URL, Open Graph metadata and Person structured data.
+- No fabricated metrics, testimonials, public contact details or live product claims.
+- Future tools and shop are clearly described as planned, not already available.
+
+## Local project layout
 
 ```text
-portfolio-cloudflare/
-├── index.html                  # Bilingual gateway + animated preloader
-├── en/index.html               # English portfolio
-├── fa/index.html               # Fully pre-rendered Persian RTL portfolio
-├── assets/css/                 # Intro, shared portfolio, RTL styles
-├── assets/js/                  # Intro + Three.js / GSAP interactions
-├── _headers                    # Security headers, HTML revalidation & immutable asset caching
-├── _redirects                  # Short language routes
-├── robots.txt                  # Search crawler policy
-├── sitemap.xml                 # English / Persian alternate URLs
-├── CLOUDFLARE-SETUP.md         # Deployment and .ir domain walkthrough
-└── README.md
+/
+├── index.html
+├── assets/js/site.js
+├── _headers
+├── _redirects
+├── favicon.svg
+├── robots.txt
+└── sitemap.xml
 ```
 
-## Local preview
+The first prototype is intentionally static and lightweight. No backend, authentication, user accounts, payments, analytics trackers or third-party AI API integrations are enabled.
 
-Extract the ZIP and double-click `index.html` in your browser (or open with VS Code Live Server / deploy directly to Cloudflare Pages—no Python or backend server needed). The landing page offers English and فارسی.
+## Future roadmap
 
-## What is included
+See the Trello board **Navidsheybani.IR**, list **Advanced Roadmap — Future Implementation**. Future phases include Persian content architecture, digital shop, native Persian tools, analytics, academy, privacy and account controls, performance/SEO, automation/AI integrations, navid.win bridge and release operations.
 
-- Professional work: applied AI, content strategy, technical SEO, web engineering, earlier client/employer projects, and education.
-- Independent projects: TTG / n4vv1d, Navid Twin, Living Twin, Titan Triangle shelf concept, Mohtawa GFX, Moonrise, NowBahar, and the botanical journal.
-- Experimental projects are explicitly marked as concept, exploratory, prototype planning, or in development.
-- Persian content is translated directly in the page HTML; there is no partial runtime replacement script. Product names and technical identifiers remain in Latin script.
-- The Persian hero tagline “در مقیاس بزرگ.” uses the same Vazirmatn family, weight, and non-italic treatment as the rest of the Persian hero heading.
-- The site uses one native page scroller. The story and career timeline are normal-flow sections: there are no long ScrollTrigger pin scenes, no nested scroll panels, and no wrapper velocity skew. The decorative WebGL geometry uses triangular meshes and a Valknut-inspired mark in the ambient scene; the Fusion Core card uses a single clean upright triangle in both English and Persian.
+## Development and release safety
 
-## Before publishing
+- This work is on branch `navidsheybani-ir-persian-light-v2`.
+- `main` is untouched.
+- Do not configure a production deployment from this branch until review and explicit approval.
+- Do not change DNS, Cloudflare settings, email records or production routing as part of this prototype task.
+- Keep secrets out of source code and commit only the minimum information needed.
+- The existing Content Security Policy is retained; interactive JavaScript is loaded from the same origin via `assets/js/site.js`.
 
-Confirm that `navidsheybani.ir` is the correct domain and that you control its registration and DNS. Review public contact details, project dates, client descriptions, and Persian copy. Follow `CLOUDFLARE-SETUP.md`.
+## Before a public launch
 
-
-## GitHub + Cloudflare Git integration
-
-This repository is a static Cloudflare Pages site. In Cloudflare, create a **new** Pages project using **Connect to Git** and select this repository. Set the production branch to `main`, framework preset to `None`, build command to empty, and build output directory to `/` (the repository root). Do not add `wrangler.toml` or a build step for this static release. Keep the current Direct Upload deployment available until the Git-connected preview is verified.
-
-The `.gitignore` excludes local environment files, Wrangler state, and dependency directories. Never commit API tokens, `.env` files, or Cloudflare credentials.
+1. Review Persian wording, biography, services and project status.
+2. Verify actual public contact paths.
+3. Add final brand assets and social preview artwork.
+4. Test mobile, accessibility, RTL typography, contrast, route behavior and SEO.
+5. Decide whether to connect a Git-based preview and establish a rollback process.
+6. Confirm Cloudflare Pages domain configuration and preserve existing mail DNS records before any DNS changes.
