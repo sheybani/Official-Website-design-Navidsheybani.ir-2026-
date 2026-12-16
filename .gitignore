@@ -7,3 +7,7 @@ node_modules/
 .wrangler/
 .dev.vars
 .dev.vars.*
+
+# Generated local preview helpers; never commit Windows launch scripts.
+*.bat
+*.cmd
