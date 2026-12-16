@@ -1,0 +1,85 @@
+{
+  "schema_version": "1.0.0",
+  "project": "navidsheybani.ir",
+  "release": "backend-0.1.0",
+  "branch": "feature/supabase-backend-foundation",
+  "source_ledger": [
+    {
+      "source_id": "github-main-2026-12-16",
+      "title": "Connected repository main tree",
+      "role": "authoritative",
+      "confidence": "high",
+      "notes": "Main is a root-only static snapshot; README-described en/ and fa/ directories are absent. Backend work isolated to a feature branch."
+    },
+    {
+      "source_id": "library-ir-v2.5.0",
+      "title": "Latest located navidsheybani.ir package validation report",
+      "role": "authoritative",
+      "confidence": "high",
+      "notes": "Confirms current Persian-first site identity and no production deployment authorization."
+    },
+    {
+      "source_id": "site-build-validation-skill-v1.0.0",
+      "title": "NAVID Site Build & Validation workflow",
+      "role": "supporting",
+      "confidence": "high",
+      "notes": "Source ledger, schema-first brief, independent validation and no production release without approval."
+    }
+  ],
+  "changes": [
+    "Added Supabase CLI configuration and initial versioned PostgreSQL migration.",
+    "Added profile and admin-role foundations, locale-aware content/projects/tools/products, contact intake and storage buckets.",
+    "Separated private fulfilment asset paths from public product metadata.",
+    "Added security/setup documentation and an empty non-destructive seed file.",
+    "Kept frontend, Cloudflare settings, DNS, email and production main branch untouched."
+  ],
+  "validation": [
+    {
+      "check": "Build brief JSON Schema Draft 2020-12 schema validation",
+      "status": "passed",
+      "evidence": "Draft202012Validator.check_schema accepted the schema."
+    },
+    {
+      "check": "Build brief instance validation",
+      "status": "passed",
+      "evidence": "The backend brief passed Draft202012Validator with zero errors."
+    },
+    {
+      "check": "Remote file JSON parsing",
+      "status": "passed",
+      "evidence": "Schema and brief fetched from the feature branch parsed successfully."
+    },
+    {
+      "check": "Static migration contract checks",
+      "status": "passed",
+      "evidence": "15/15 checks passed: all application tables have RLS, role writes are not granted, contact has insert-only public access, private product assets are admin-only, storage bucket visibility is separated, no payment tables or secret values are present, and the migration is transaction-wrapped."
+    },
+    {
+      "check": "Local Supabase migration execution",
+      "status": "not_run",
+      "evidence": "Supabase CLI and PostgreSQL client are not installed in the current build environment."
+    },
+    {
+      "check": "Hosted project migration",
+      "status": "not_run",
+      "evidence": "User has not yet selected/provisioned the hosted Supabase project."
+    },
+    {
+      "check": "RLS integration tests",
+      "status": "not_run",
+      "evidence": "Requires a local or hosted Supabase database and test identities."
+    },
+    {
+      "check": "Frontend integration and Iran network connectivity",
+      "status": "not_run",
+      "evidence": "Deferred until project URL/publishable key are available and the intended frontend source is reconciled."
+    },
+    {
+      "check": "Cloudflare deployment / production changes",
+      "status": "not_run",
+      "evidence": "No deployment, DNS, email or production changes were performed."
+    }
+  ],
+  "deployment_state": "feature_branch_only",
+  "authorization_state": "no_production_deployment_authorized"
+}
