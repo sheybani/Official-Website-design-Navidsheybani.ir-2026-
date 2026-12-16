@@ -1,0 +1,3 @@
+-- Intentionally empty.
+-- Do not seed invented portfolio copy, product titles, prices, or user accounts.
+-- Add only owner-approved public content after the project is provisioned.
