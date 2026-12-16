@@ -1,16 +1,30 @@
-# navidsheybani.ir — Supabase backend foundation
+# navidsheybani.ir — backend foundation
 
-**Release:** backend-0.1.0  
-**Status:** scaffolded; not connected to a hosted Supabase project  
+**Release:** backend-0.1.1  
+**Status:** database/auth/storage scaffolded; provider selection is not approved for production  
 **Scope:** additive backend only. The existing frontend and Cloudflare deployment are unchanged.
 
-## Architecture
+## Provider eligibility gate — must be resolved first
 
-- Static frontend remains on Cloudflare Pages.
-- Supabase provides PostgreSQL, Auth, Storage, and later Edge Functions.
-- The frontend may use only the project URL and publishable key. These are public client configuration, not secrets.
-- The service-role/secret key, database password, and Supabase access token must never enter browser code, Git, screenshots, or chat.
+Supabase's published Terms of Service contain sanctions-compliance restrictions covering the Customer and Authorized Users, including location, organization/residence, and access/use from comprehensively sanctioned jurisdictions. The terms explicitly include VPNs, proxies, and other means of concealing location, and permit suspension or termination.
+
+- Do not use a Cloudflare Worker, reverse proxy, VPN, gateway, or other routing layer to conceal a restricted user's location or bypass a provider's terms.
+- Choosing a European or other project region is a data-residency decision; it does not override account or user eligibility.
+- If the project operator or an Authorized User falls within the terms' restricted categories, do not use Supabase Cloud for that use.
+- Whether anonymous visitors to a public Supabase-backed site are treated as Authorized Users or otherwise constitute prohibited access should be confirmed directly with Supabase in writing before exposing the service to those visitors.
+- This is a third-party provider constraint, not a decision to make the site or product regional. The application architecture should remain global and provider-portable.
+
+Reference: https://supabase.com/terms
+
+Until the eligibility question is resolved, treat the existing Supabase SQL as a PostgreSQL/Supabase candidate schema and migration reference only. Do not link or push it to a hosted Supabase project.
+
+## Architecture intent
+
+- Static frontend remains independently deployable.
+- Backend services are accessed through a server-side API boundary; provider-specific SDKs should not spread across page components.
+- Keep the data model, API contract, authentication provider, file storage and admin interface as replaceable modules.
 - The .ir site remains Persian-first and independent from navid.win.
+- Do not make public portfolio pages depend on a live database response for their basic rendering.
 
 ## Included modules
 
@@ -27,67 +41,43 @@
 
 The initial shop intentionally has no checkout, payment, orders, subscriptions, tax calculation, or automatic fulfilment. Products default to preview_only; manual requests can be enabled per approved product later.
 
-## Local setup (when at your desktop)
+## Local development and migration
 
-1. Install the Supabase CLI using the official installation method for your operating system.
-2. In this repository, run `supabase start` to start the local development stack.
-3. Run `supabase db reset` to apply the migration to the local database and verify the clean setup.
-4. Create or select the hosted Supabase project in your account.
-5. Authenticate with the Supabase CLI locally, then link the repository using the hosted project's reference:
+The migration is currently written for PostgreSQL and includes Supabase-specific roles, Auth references and Row Level Security policies. It is not a provider-neutral SQL package yet.
 
-       supabase login
-       supabase link --project-ref YOUR_PROJECT_REF
+Before choosing a production provider:
 
-6. Review the target project and migration, then apply it:
+1. Compare managed and self-hosted options against the intended operator and audience locations, the provider's current terms, data-residency requirements, support model and export path.
+2. Keep the existing schema as a reference. Separate portable tables and constraints from Supabase-specific Auth, storage and policy bindings.
+3. Validate the selected provider's legally permitted use before provisioning production resources.
+4. Test the chosen backend locally, including migrations, authentication, permissions, storage and backups.
+5. Only then link or provision the production project and request explicit deployment approval.
 
-       supabase db push
-
-Do not paste your database password or access token into chat. Enter credentials only into the local CLI prompt or official dashboard.
-
-## Create the first admin safely
-
-1. Keep public sign-ups disabled for this admin-only phase. Create or invite your own account from the Supabase dashboard, then verify the email if confirmation is enabled.
-2. In the Supabase SQL Editor, run the following after replacing the email with your own verified account email:
-
-       insert into public.user_roles (user_id, role)
-       select id, 'admin'::public.app_role
-       from auth.users
-       where lower(email) = lower('YOUR-VERIFIED-EMAIL')
-       on conflict (user_id, role) do nothing;
-
-3. Confirm exactly one row was inserted. Never expose a public admin-registration route. No admin is auto-created by this migration.
+Never paste database passwords, service-role/secret keys, personal access tokens, or provider access tokens into chat or Git. Use local secret storage or the provider's official secret manager.
 
 ## Frontend connection — later step
 
 The current repository main branch is an older root-only static snapshot; its README describes en/ and fa/ directories that are absent from the actual tree. A newer .ir v2.5.0 package exists in the project Library, so reconcile the intended frontend source before adding client integration.
 
-When the correct frontend source is restored, use only:
-- Supabase project URL
-- Supabase publishable key
-
-For a no-build static site, these values can be included in a small public runtime config file or provided through an approved Cloudflare Worker. Do not assume Cloudflare Pages build-time environment variables are injected into static HTML automatically.
+Do not bind page components directly to a provider SDK. Use a small typed API client against our own endpoint contract so the data provider can change without rewriting the frontend.
 
 ## Security notes
 
-- RLS is enabled on every application table.
-- Admin assignment is owner-only and is not exposed through client grants.
-- The role helper is SECURITY DEFINER, has an empty fixed search path, and accepts no arbitrary user ID.
+- Enforce authorization on the server and database, not just by hiding dashboard controls.
+- Admin assignment is owner-only and is not exposed through public client grants.
 - Public content queries return published records only.
 - Contact submissions have bounded fields, an empty honeypot requirement, and no public read policy.
-- Contact RLS validation is not a complete anti-abuse solution. Before enabling the live form, add server-side rate limiting and, if appropriate, a challenge/verification step through an Edge Function or Cloudflare Worker.
-- Private product file paths are stored in an admin-only table. Full files belong in the private product-files bucket; do not use public URLs for them.
-- Public preview files belong in product-previews.
-
-## Iran connectivity check
-
-Before depending on Supabase for essential visitor-facing functions, test dashboard, Auth, REST, and Storage connectivity from the networks that matter, including an Iranian connection. Keep the static portfolio usable if the backend is unreachable; avoid making the whole site depend on a live database response.
+- Contact authorization checks are not a complete anti-abuse solution. Add server-side rate limiting and, if appropriate, a challenge/verification step before enabling a live form.
+- Full product files belong in private storage; public previews must use a separate public path/bucket.
+- Keep provider secrets out of browser code, Git, screenshots and public configuration.
+- Maintain audit logs for privileged admin actions and a tested backup/restore procedure.
 
 ## Validation status
 
 - Build brief JSON Schema Draft 2020-12: passed before implementation.
 - Build brief instance validation: passed before implementation.
-- Hosted migration application: not run (project not yet selected).
-- Local Supabase migration test: not run (CLI/runtime not available in this build environment).
+- Hosted migration application: not run; provider eligibility and selection are unresolved.
+- Local database migration test: not run in this build environment.
 - RLS integration tests: not run.
 - Frontend integration: not run.
 - Cloudflare deployment: not run.
