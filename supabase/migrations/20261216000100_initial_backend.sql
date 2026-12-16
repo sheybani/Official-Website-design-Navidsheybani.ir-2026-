@@ -235,7 +235,7 @@ create policy "Admins delete contact messages"
   on public.contact_messages for delete to authenticated using ((select public.is_admin()));
 
 grant usage on schema public to anon, authenticated;
-grant usage on type public.app_role, public.content_status, public.contact_status to authenticated;
+grant usage on type public.app_role, public.content_status, public.contact_status to anon, authenticated;
 grant select on public.site_content, public.portfolio_projects, public.site_tools, public.shop_products to anon, authenticated;
 grant insert, update, delete on public.site_content, public.portfolio_projects, public.site_tools, public.shop_products to authenticated;
 grant select on public.profiles, public.user_roles to authenticated;
