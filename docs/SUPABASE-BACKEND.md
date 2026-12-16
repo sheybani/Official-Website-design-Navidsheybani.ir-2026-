@@ -46,7 +46,7 @@ Do not paste your database password or access token into chat. Enter credentials
 
 ## Create the first admin safely
 
-1. Create your own account through Supabase Auth (or the dashboard).
+1. Keep public sign-ups disabled for this admin-only phase. Create or invite your own account from the Supabase dashboard, then verify the email if confirmation is enabled.
 2. In the Supabase SQL Editor, run the following after replacing the email with your own verified account email:
 
        insert into public.user_roles (user_id, role)
