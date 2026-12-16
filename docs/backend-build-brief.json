@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0.0",
+  "project": "navidsheybani.ir",
+  "release": "backend-0.1.0",
+  "scope": [
+    "Add an isolated Supabase CLI project and versioned PostgreSQL migration to the existing repository on a feature branch.",
+    "Provide role-based admin foundations, bilingual content, portfolio projects, tool catalogue, product catalogue, contact intake and storage policies.",
+    "Keep the existing static Cloudflare Pages frontend untouched until the correct current source package is reconciled and a Supabase project is provisioned."
+  ],
+  "non_goals": [
+    "No production deployment, Cloudflare configuration, DNS, email, or frontend edits.",
+    "No payment gateway, checkout, orders, subscriptions, tax, or automatic fulfilment; shop remains preview/manual-contact only.",
+    "No service-role key, database password, personal access token, or Supabase access token in repository.",
+    "No hard-coded product titles, prices, download URLs, or unsupported Persian copy."
+  ],
+  "modules": [
+    {"name": "Admin identity", "purpose": "Auth-linked profiles and database-backed admin role checks; role assignment remains owner-only/manual.", "public_access": "Authenticated users may read their own profile and role; admins manage content."},
+    {"name": "Bilingual content", "purpose": "Locale-aware Persian/English content records for Persian-first pages with English counterparts.", "public_access": "Published records only."},
+    {"name": "Portfolio projects", "purpose": "Structured project cards and detail content with locale-aware slugs.", "public_access": "Published records only."},
+    {"name": "Tools catalogue", "purpose": "Directory of website tools and resources, distinct from the separate navid.win playground.", "public_access": "Published records only."},
+    {"name": "Digital products", "purpose": "Shop catalogue with preview assets and private full files for manual fulfilment later.", "public_access": "Published product metadata and preview files only; checkout disabled."},
+    {"name": "Contact intake", "purpose": "Store validated contact requests for admin review.", "public_access": "Anonymous/authenticated insert only with bounded fields; no public read."},
+    {"name": "Storage", "purpose": "Public previews/site media and private product files.", "public_access": "Public read only for preview bucket; private bucket admin-only."}
+  ],
+  "security": [
+    "Enable RLS on every application table.",
+    "Never permit self-assignment or public mutation of admin roles.",
+    "Use a SECURITY DEFINER role helper with fixed search_path and fully qualified references.",
+    "Keep private product files in a non-public bucket; do not issue public object URLs.",
+    "Restrict anonymous contact submissions by field length, email shape, honeypot, and status checks; add edge/API rate limiting before production form launch.",
+    "Do not expose secret/service_role keys in browser code or Git."
+  ],
+  "acceptance_criteria": [
+    "Migration is safe to apply through Supabase CLI.",
+    "Public roles can read only published content, projects, tools and products.",
+    "Only admins can create/update/delete site content, projects, tools and products.",
+    "Contact submissions can be created by visitors but cannot be read by public roles.",
+    "Only admins can read/manage contact submissions and private product files.",
+    "Shop schema does not enable checkout or payment processing.",
+    "Build brief validates against JSON Schema Draft 2020-12.",
+    "Current main branch and deployed frontend remain unchanged."
+  ],
+  "source_ledger": [
+    {"source_id": "github-main-2026-12-16", "title": "Connected GitHub main tree and README", "role": "authoritative", "confidence": "high", "notes": "Current remote main is a root-only static snapshot; README describes bilingual en/ and fa/ directories that are absent from the actual recursive tree. Do not treat README as proof of the deployed/current frontend source."},
+    {"source_id": "library-ir-v2.5.0", "title": "navidsheybani.ir v2.5.0 validation report", "role": "authoritative", "confidence": "high", "notes": "Latest located .ir release report; Persian RTL identity, homepage scope and no deployment authorization. Backend is additive and separate."},
+    {"source_id": "user-project-decisions", "title": "Prior .ir shop and architecture decisions", "role": "authoritative", "confidence": "high", "notes": "Persian-first .ir; keep separate from navid.win; three Persian toolkits and downloadable previews; payment/checkout inactive; admin-first; security-first."},
+    {"source_id": "site-build-validation-skill-v1.0.0", "title": "NAVID Site Build & Validation workflow", "role": "supporting", "confidence": "high", "notes": "Cross-source retrieval, source ledger, schema-first implementation, independent validation, and no production deployment without explicit approval."}
+  ]
+}
