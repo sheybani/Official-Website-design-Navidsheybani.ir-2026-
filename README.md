@@ -1,57 +1,73 @@
-# Navid Sheybani — Persian-first platform prototype
+# Navid Sheybani — Persian-first platform
 
-This feature branch is a Persian-first, RTL, light-theme homepage prototype for **navidsheybani.ir**.
+**Release candidate:** v2.5.5 · Content Research Kit  
+**Domain:** https://navidsheybani.ir  
+**Deployment:** Static Cloudflare Pages assets; no build step or server-side runtime required.
 
-## Brand architecture
+## Domain separation
 
-- **navidsheybani.ir** — Persian-first digital platform for local-language professional content, practical tools, learning resources and a future digital shop.
-- **navid.win** — independent English-first global identity, international portfolio and professional work.
-- The domains share one personal identity and visual DNA, but are not translation copies. Cross-link selectively; do not force location-based redirects or duplicate every page.
+- **navidsheybani.ir** — Persian-first portfolio, native tools, learning resources and digital shop.
+- **navid.win** — separate English-first global environment and interactive project ecosystem.
+- These domains share one owner but are not translation copies. Keep their source, assets and product framing separate.
 
-## Current prototype
-
-- Self-contained Persian RTL landing page at the site root.
-- Light, cool-neutral surface palette with navy and blue brand accents.
-- Responsive navigation with mobile menu.
-- Sticky navigation, scroll-progress indicator, lightweight reveal animation and animated back-to-top control.
-- Reduced-motion support, keyboard focus styles and semantic sections.
-- SEO description, canonical URL, Open Graph metadata and Person structured data.
-- No fabricated metrics, testimonials, public contact details or live product claims.
-- Future tools and shop are clearly described as planned, not already available.
-
-## Local project layout
+## Current release structure
 
 ```text
 /
 ├── index.html
-├── assets/js/site.js
-├── _headers
-├── _redirects
 ├── favicon.svg
 ├── robots.txt
-└── sitemap.xml
+├── sitemap.xml
+├── _headers
+├── _redirects
+├── assets/
+│   └── js/
+│       ├── site.js
+│       └── content-research-kit.js
+└── tools/
+    └── content-research-kit/
+        └── index.html
 ```
 
-The first prototype is intentionally static and lightweight. No backend, authentication, user accounts, payments, analytics trackers or third-party AI API integrations are enabled.
+## First native tool
 
-## Future roadmap
+**Content Research Kit v0.1** provides:
+- Topic, audience, intent and decision framing.
+- Source and evidence ledger.
+- Competitor / creator content-pattern analysis.
+- Evidence-backed content brief.
+- Content quality gate.
+- JSON, Markdown and CSV export.
+- Local-browser persistence only; no account, server or third-party AI API.
 
-See the Trello board **Navidsheybani.IR**, list **Advanced Roadmap — Future Implementation**. Future phases include Persian content architecture, digital shop, native Persian tools, analytics, academy, privacy and account controls, performance/SEO, automation/AI integrations, navid.win bridge and release operations.
+The kit is an early product prototype. It does not claim to verify URLs or facts automatically; the researcher must check evidence and citations.
 
-## Development and release safety
+## Preview and validation
 
-- This work is on branch `navidsheybani-ir-persian-light-v2`.
-- `main` is untouched.
-- Do not configure a production deployment from this branch until review and explicit approval.
-- Do not change DNS, Cloudflare settings, email records or production routing as part of this prototype task.
-- Keep secrets out of source code and commit only the minimum information needed.
-- The existing Content Security Policy is retained; interactive JavaScript is loaded from the same origin via `assets/js/site.js`.
+Run from the repository root:
 
-## Before a public launch
+```bash
+python -m http.server 8000
+```
 
-1. Review Persian wording, biography, services and project status.
-2. Verify actual public contact paths.
-3. Add final brand assets and social preview artwork.
-4. Test mobile, accessibility, RTL typography, contrast, route behavior and SEO.
-5. Decide whether to connect a Git-based preview and establish a rollback process.
-6. Confirm Cloudflare Pages domain configuration and preserve existing mail DNS records before any DNS changes.
+Open `http://127.0.0.1:8000/` and test:
+- Homepage navigation and mobile menu.
+- `/tools/content-research-kit/` on desktop and mobile.
+- Add/delete source and competitor rows.
+- Local save and restore after refresh.
+- JSON, Markdown and CSV exports.
+- Print / Save as PDF.
+- Reduced-motion and keyboard focus behavior.
+
+## Cloudflare Pages
+
+This is a static site. Keep the repository root as the build output directory and do not add Wrangler configuration or a Worker runtime for this release. Use the Pages project’s existing deployment method; do not modify DNS, MX, SPF, DKIM, DMARC or email-forwarding records as part of website releases.
+
+## Release discipline
+
+- Keep the working Persian-light baseline as the visual source.
+- Avoid unnecessary files, duplicated changelogs and versioned copies of the same assets.
+- Keep one concise README and use Git history for change tracking.
+- Never commit secrets, API keys or local environment files.
+- A GitHub release candidate is not the same as a verified Cloudflare production deployment.
+- Do not deploy without checking the actual local preview and the currently live production behavior.

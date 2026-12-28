@@ -29,4 +29,4 @@
   Cache-Control: public, max-age=0, must-revalidate
 
 /fa/index.html
-  Cache-Control: public, max-age=0, must-revalidate
+  Cache-Control: public, max-age=0, must-revalidate\n\n/tools/*\n  Cache-Control: public, max-age=0, must-revalidate\n

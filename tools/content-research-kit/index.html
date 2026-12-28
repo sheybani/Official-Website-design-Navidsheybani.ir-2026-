@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f6f9fd">
+<meta name="description" content="کیت تحقیق محتوا برای تبدیل یک موضوع به بریف قابل اجرا؛ با دفتر منابع، تحلیل رقبا، سنجش کیفیت و آزمایش‌های لینکدین.">
+<link rel="canonical" href="https://navidsheybani.ir/tools/content-research-kit/">
+<title>کیت تحقیق محتوا | NAVID</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#102b46;--muted:#63778d;--blue:#2788c9;--navy:#12395d;--line:#dce7f0;--paper:#f5f9fc;--white:#fff;--mint:#e9f6f2;--shadow:0 14px 42px rgba(28,66,101,.08);--radius:20px;--max:1160px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:"Vazirmatn",sans-serif;line-height:1.85}a{color:inherit;text-decoration:none}button,input,textarea,select{font:inherit}button{cursor:pointer}
+.shell{width:min(var(--max),calc(100% - 36px));margin:auto}.top{background:rgba(255,255,255,.86);backdrop-filter:blur(16px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}.top-inner{height:66px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{font-weight:900;color:var(--navy);display:flex;gap:10px;align-items:center}.mark{width:34px;height:34px;border-radius:12px;background:linear-gradient(145deg,#3aa1df,#12395d);color:#fff;display:grid;place-items:center;font:800 12px Inter,sans-serif;direction:ltr}.crumb{color:var(--muted);font-size:12px}.hero{padding:52px 0 28px}.eyebrow{font-size:11px;color:var(--blue);font-weight:800;letter-spacing:.3px}.hero h1{font-size:clamp(30px,4vw,48px);line-height:1.35;margin:8px 0 10px}.hero p{max-width:780px;color:var(--muted);margin:0}.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 11px;font-size:11px;color:#587187}
+.actions{display:flex;flex-wrap:wrap;gap:9px;margin:12px 0 22px}.btn{border:1px solid var(--line);background:#fff;color:var(--navy);padding:9px 14px;border-radius:12px;font-size:12px;font-weight:800;display:inline-flex;align-items:center;gap:8px}.btn.primary{background:linear-gradient(135deg,#318fce,#1c5d94);color:#fff;border-color:transparent}.btn.danger{color:#a34343}.btn:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(28,66,101,.08)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:18px;align-items:start}.main{display:grid;gap:16px}.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:0 4px 18px rgba(28,66,101,.025)}.card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;margin-bottom:15px}.step{font:700 11px Inter,sans-serif;color:#fff;background:var(--navy);border-radius:9px;padding:4px 8px;direction:ltr}.card h2{font-size:19px;margin:0}.hint{font-size:11px;color:var(--muted);margin:4px 0 0}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field{display:grid;gap:5px}.field.full{grid-column:1/-1}.field label{font-size:11px;font-weight:800;color:#4e657c}.field input,.field textarea,.field select,.cell input,.cell textarea,.cell select{width:100%;border:1px solid var(--line);border-radius:10px;padding:9px 10px;background:#fbfdff;color:var(--ink);outline:none;font-size:12px}.field textarea{min-height:76px;resize:vertical}.field input:focus,.field textarea:focus,.field select:focus,.cell input:focus,.cell textarea:focus{border-color:#65a9d2;box-shadow:0 0 0 3px rgba(45,140,203,.1)}
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:14px}table{border-collapse:collapse;width:100%;min-width:900px;font-size:11px}th{background:#edf5fa;color:var(--navy);font-weight:800;text-align:right;padding:9px;border-bottom:1px solid var(--line);white-space:nowrap}td{padding:7px;border-bottom:1px solid #edf1f4;vertical-align:top}.cell{min-width:120px}.cell.wide{min-width:190px}.cell input,.cell textarea{min-width:100%;padding:7px}.cell textarea{min-height:45px;resize:vertical}.row-actions button{border:0;background:#fff1f0;color:#9b4242;border-radius:8px;padding:5px 8px;font-size:11px}.table-actions{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:10px}.table-note{font-size:10px;color:var(--muted)}
+.sidebar{position:sticky;top:84px;display:grid;gap:12px}.side-card{background:#fff;border:1px solid var(--line);border-radius:17px;padding:16px}.side-card h3{margin:0 0 8px;font-size:13px}.side-card p,.side-card li{font-size:11px;color:var(--muted)}.side-card ul{margin:0;padding-right:18px}.meter{height:8px;background:#edf3f7;border-radius:99px;overflow:hidden;margin:8px 0}.meter span{display:block;height:100%;width:0;background:linear-gradient(90deg,#2788c9,#6bc1ad);transition:width .2s}.score-list{display:grid;gap:8px}.score-row{display:grid;grid-template-columns:1fr 100px;gap:10px;align-items:center;font-size:11px}.score-row input{width:100%;accent-color:#2788c9}.score-row output{font-weight:800;color:var(--navy);text-align:left}
+.status{font-size:10px;color:#52816e;min-height:18px}.footer{padding:30px 0 42px;color:var(--muted);font-size:11px}.smallprint{font-size:10px;color:var(--muted)}.badge{display:inline-block;background:var(--mint);color:#317665;border-radius:7px;padding:3px 7px;font-size:10px;font-weight:700}
+@media(max-width:900px){.grid{grid-template-columns:1fr}.sidebar{position:static;grid-template-columns:repeat(2,minmax(0,1fr))}.sidebar .score-card{grid-column:1/-1}}
+@media(max-width:620px){.shell{width:calc(100% - 24px)}.hero{padding:34px 0 20px}.fields{grid-template-columns:1fr}.card{padding:16px}.sidebar{grid-template-columns:1fr}.top-inner{height:58px}.crumb{font-size:10px}.actions .btn{flex:1;justify-content:center}}
+@media print{.top,.actions,.sidebar,.table-actions,.row-actions,.footer{display:none!important}body{background:#fff}.shell{width:100%}.hero{padding:10px 0}.grid{display:block}.card{box-shadow:none;break-inside:avoid;border:1px solid #bbb;margin-bottom:12px}.table-wrap{overflow:visible}table{min-width:0;font-size:9px}.cell input,.cell textarea{border:0;padding:2px;background:transparent}.field input,.field textarea{border:0;padding:2px;background:transparent}}
+:focus-visible{outline:3px solid #78bde5;outline-offset:3px}
+</style>
+<script src="/assets/js/content-research-kit.js" defer></script>
+</head>
+<body>
+<header class="top"><div class="shell top-inner"><a class="brand" href="/"><span class="mark">NS</span><span>نوید شیبانی <small class="crumb">ابزارها و منابع</small></span></a><a class="crumb" href="/#tools">بازگشت به navidsheybani.ir ↗</a></div></header>
+<main class="shell">
+<section class="hero">
+<div class="eyebrow">NAVID · CONTENT SYSTEMS / KIT 01</div>
+<h1>کیت تحقیق محتوا</h1>
+<p>از یک موضوع پراکنده به یک بریف قابل اجرا برسید؛ با ثبت منبع و شواهد، شناخت الگوی رقبا، پیدا کردن زاویه مستقل و طراحی یک آزمایش محتوایی. این ابزار سبک است و داده‌ها را فقط در همین مرورگر نگه می‌دارد.</p>
+<div class="chips"><span class="chip">نسخه ۰.۱ · آزمایشی</span><span class="chip">بدون نیاز به حساب کاربری</span><span class="chip">ذخیره محلی در مرورگر</span><span class="chip">خروجی JSON / CSV / Markdown</span></div>
+</section>
+<div class="actions">
+<button class="btn primary" data-action="export-md">خروجی بریف Markdown ↓</button>
+<button class="btn" data-action="export-json">خروجی کامل تحقیق JSON ↓</button>
+<button class="btn" data-action="export-csv">خروجی دفتر منابع CSV ↓</button>
+<button class="btn" data-action="print">چاپ / ذخیره PDF</button>
+<button class="btn danger" data-action="reset">پاک‌کردن داده‌ها</button>
+</div>
+<div class="grid">
+<div class="main">
+<section class="card" id="brief">
+<div class="card-head"><div><h2>۱. تعریف مسئله و مخاطب</h2><p class="hint">قبل از جست‌وجو روشن کنید قرار است به چه کسی و برای چه تصمیمی کمک کنید.</p></div><span class="step">01 / DEFINE</span></div>
+<div class="fields">
+<div class="field"><label for="topic">موضوع یا عنوان کاری</label><input id="topic" data-field="topic" placeholder="مثلاً طراحی گردش‌کار تحقیق محتوا با هوش مصنوعی"></div>
+<div class="field"><label for="language">زبان و بازار هدف</label><select id="language" data-field="language"><option value="fa-IR">فارسی / ایران</option><option value="en">انگلیسی / بین‌المللی</option><option value="both">دو زبانه</option></select></div>
+<div class="field"><label for="audience">مخاطب اصلی</label><input id="audience" data-field="audience" placeholder="برای چه کسی می‌نویسیم؟"></div>
+<div class="field"><label for="intent">هدف جست‌وجو یا گفت‌وگو</label><select id="intent" data-field="intent"><option value="">انتخاب کنید</option><option>یادگیری / شناخت</option><option>مقایسه / ارزیابی</option><option>حل مسئله / اجرا</option><option>خرید / انتخاب راهکار</option><option>گفت‌وگوی حرفه‌ای</option></select></div>
+<div class="field full"><label for="problem">مسئله، نیاز یا موقعیت مخاطب</label><textarea id="problem" data-field="problem" placeholder="الان چه چیزی برای مخاطب سخت، مبهم یا پرهزینه است؟"></textarea></div>
+<div class="field"><label for="decision">تصمیمی که محتوا باید پشتیبانی کند</label><input id="decision" data-field="decision" placeholder="بعد از مطالعه چه تصمیمی روشن‌تر می‌شود؟"></div>
+<div class="field"><label for="keyword">عبارت یا پرسش محوری</label><input id="keyword" data-field="keyword" placeholder="عبارتی که مخاطب واقعاً جست‌وجو یا مطرح می‌کند"></div>
+<div class="field"><label for="format">قالب اصلی</label><select id="format" data-field="format"><option>مقاله / راهنما</option><option>پست لینکدین</option><option>سند / PDF</option><option>خبرنامه</option><option>ویدئو</option><option>صفحه محصول</option></select></div>
+<div class="field"><label for="cta">اقدام مورد انتظار</label><input id="cta" data-field="cta" placeholder="مثلاً دانلود قالب، پاسخ به پرسش، ثبت‌نام"></div>
+</div>
+</section>
+
+<section class="card" id="sources">
+<div class="card-head"><div><h2>۲. دفتر منابع و شواهد</h2><p class="hint">برای هر ادعای مهم، منبع اصلی، تاریخ، قدرت شواهد و محدودیت را ثبت کنید.</p></div><span class="step">02 / VERIFY</span></div>
+<div class="table-wrap"><table><thead><tr><th>ادعا / یافته</th><th>عنوان منبع</th><th>نشانی URL</th><th>تاریخ انتشار</th><th>نوع منبع</th><th>قدرت شواهد ۱–۵</th><th>محدودیت / شاهد مخالف</th><th></th></tr></thead><tbody id="sourceRows"></tbody></table></div>
+<div class="table-actions"><button class="btn" data-action="add-source">+ افزودن منبع</button><span class="table-note">نقل‌قول‌ها را کوتاه نگه دارید؛ تحلیل و بازنویسی خودتان را ثبت کنید.</span></div>
+</section>
+
+<section class="card" id="competitors">
+<div class="card-head"><div><h2>۳. تحلیل رقبا و الگوهای محتوا</h2><p class="hint">نیچ، مخاطب، ساختار، زاویه و دعوت به اقدام را بررسی کنید؛ نه اینکه متن یا ظاهر را کپی کنید.</p></div><span class="step">03 / DIFFERENTIATE</span></div>
+<div class="table-wrap"><table><thead><tr><th>نام / سازنده</th><th>کانال و URL</th><th>نیچ / مخاطب</th><th>الگوی شروع / قلاب</th><th>قالب / ساختار</th><th>نقطه قوت</th><th>خلأ قابل پاسخ</th><th>اقتباس مستقل ما</th><th></th></tr></thead><tbody id="competitorRows"></tbody></table></div>
+<div class="table-actions"><button class="btn" data-action="add-competitor">+ افزودن نمونه</button><span class="table-note">یک نمونه موفق، دلیل موفقیتش و فضایی که برای ما باز می‌گذارد را ثبت کنید.</span></div>
+</section>
+
+<section class="card" id="brief-output">
+<div class="card-head"><div><h2>۴. بریف قابل تولید</h2><p class="hint">این بخش باید پس از بررسی منابع و رقبا تکمیل شود.</p></div><span class="step">04 / ASSEMBLE</span></div>
+<div class="fields">
+<div class="field full"><label for="promise">وعده روشن به خواننده</label><input id="promise" data-field="promise" placeholder="پس از خواندن این محتوا، مخاطب می‌تواند..."></div>
+<div class="field full"><label for="angle">زاویه مستقل و تمایز ما</label><textarea id="angle" data-field="angle" placeholder="چه تجربه، داده یا ترکیبی از دیدگاه‌ها را اضافه می‌کنیم که در نتایج موجود کم‌رنگ است؟"></textarea></div>
+<div class="field full"><label for="outline">ساختار و پرسش‌های بخش‌ها</label><textarea id="outline" data-field="outline" placeholder="۱. پاسخ کوتاه به پرسش اصلی&#10;۲. زمینه و شواهد&#10;۳. روش اجرا و مثال&#10;۴. محدودیت‌ها و تصمیم بعدی"></textarea></div>
+<div class="field"><label for="proof">مهم‌ترین شواهد تأییدشده</label><textarea id="proof" data-field="proof" placeholder="ادعا + لینک منبع + تاریخ"></textarea></div>
+<div class="field"><label for="caveat">محدودیت‌ها و فرض‌های باقی‌مانده</label><textarea id="caveat" data-field="caveat" placeholder="چه چیزی هنوز قطعی نیست؟"></textarea></div>
+<div class="field"><label for="metric">معیار موفقیت</label><input id="metric" data-field="metric" placeholder="مثلاً کلیک واجد شرایط، ذخیره، ثبت‌نام، درخواست مشاوره"></div>
+<div class="field"><label for="nextTest">آزمایش بعدی</label><input id="nextTest" data-field="nextTest" placeholder="چه فرضیه‌ای را در انتشار بعدی می‌سنجیم؟"></div>
+</div>
+</section>
+</div>
+
+<aside class="sidebar">
+<div class="side-card score-card"><h3>دروازه کیفیت بریف</h3><p>هر معیار را از ۱ تا ۵ ارزیابی کنید. امتیاز بالا جای شواهد را نمی‌گیرد.</p><div class="score-list">
+<div class="score-row"><label for="sAudience">تناسب با مخاطب</label><input id="sAudience" type="range" min="1" max="5" value="3" data-score="audience"><output data-output="audience">3/5</output></div>
+<div class="score-row"><label for="sEvidence">کیفیت شواهد</label><input id="sEvidence" type="range" min="1" max="5" value="3" data-score="evidence"><output data-output="evidence">3/5</output></div>
+<div class="score-row"><label for="sDistinct">تمایز و بینش</label><input id="sDistinct" type="range" min="1" max="5" value="3" data-score="distinct"><output data-output="distinct">3/5</output></div>
+<div class="score-row"><label for="sAction">کاربردپذیری</label><input id="sAction" type="range" min="1" max="5" value="3" data-score="action"><output data-output="action">3/5</output></div>
+<div class="score-row"><label for="sBusiness">ارتباط با هدف</label><input id="sBusiness" type="range" min="1" max="5" value="3" data-score="business"><output data-output="business">3/5</output></div>
+</div><div class="meter"><span id="qualityMeter"></span></div><strong id="qualityLabel">۳.۰ از ۵</strong></div>
+<div class="side-card"><h3>چرخه پیشنهادی</h3><ul><li>تعریف مسئله: ۵ دقیقه</li><li>کشف منابع و پرسش‌ها: ۲۰ دقیقه</li><li>راستی‌آزمایی و مقایسه: ۱۵ دقیقه</li><li>بریف و معیار سنجش: ۱۵ دقیقه</li><li>بازبینی نهایی: ۵ دقیقه</li></ul></div>
+<div class="side-card"><h3>قواعد اعتماد</h3><ul><li>هر ادعای مهم باید به منبع قابل بررسی وصل باشد.</li><li>تاریخ انتشار را با تاریخ رویداد اشتباه نگیرید.</li><li>منبع رسمی، حقیقت مستقل را تضمین نمی‌کند.</li><li>فرض را به‌جای واقعیت منتشر نکنید.</li><li>خروجی نهایی باید زاویه و ارزش افزوده خودتان را داشته باشد.</li></ul></div>
+<div class="side-card"><h3>حریم داده</h3><p>اطلاعات این ابزار در حافظه محلی همین مرورگر ذخیره می‌شود و به سرور NAVID ارسال نمی‌شود. برای اطلاعات محرمانه یا داده مشتری، از دستگاه و مرورگر امن استفاده کنید.</p><span class="badge">Local-first · No account</span><div class="status" id="saveStatus" aria-live="polite">آماده ذخیره</div></div>
+</aside>
+</div>
+</main>
+<footer class="shell footer">© NAVID · کیت تحقیق محتوا · نسخه آزمایشی ۰.۱ · <a href="/">navidsheybani.ir</a></footer>
+</body>
+</html>
