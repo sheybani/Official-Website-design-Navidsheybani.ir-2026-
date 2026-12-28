@@ -1,48 +1,68 @@
-# Navid Sheybani — Portfolio V1
+# Navid Sheybani — Persian platform
 
-A bilingual static portfolio for Cloudflare Pages Direct Upload. No build step or Wrangler configuration is required. The root page is a language gateway; English and Persian are on separate routes.
+**Release candidate:** v2.5.5 · Content Research Kit  
+**Canonical domain:** https://navidsheybani.ir  
+**Runtime:** Static HTML, CSS and JavaScript.
 
-## Project structure
+## Domain boundaries
+
+- **navidsheybani.ir** is the Persian-first portfolio, native tools, learning resources and digital shop.
+- **navid.win** is the separate English-first global environment and interactive project ecosystem.
+- Keep their source, assets, content and deployment histories separate.
+
+## Repository structure
 
 ```text
-portfolio-cloudflare/
-├── index.html                  # Bilingual gateway + animated preloader
-├── en/index.html               # English portfolio
-├── fa/index.html               # Fully pre-rendered Persian RTL portfolio
-├── assets/css/                 # Intro, shared portfolio, RTL styles
-├── assets/js/                  # Intro + Three.js / GSAP interactions
-├── _headers                    # Security headers, HTML revalidation & immutable asset caching
-├── _redirects                  # Short language routes
-├── robots.txt                  # Search crawler policy
-├── sitemap.xml                 # English / Persian alternate URLs
-├── CLOUDFLARE-SETUP.md         # Deployment and .ir domain walkthrough
-└── README.md
+/
+├── index.html
+├── favicon.svg
+├── robots.txt
+├── sitemap.xml
+├── _headers
+├── _redirects
+├── README.md
+├── CLOUDFLARE-SETUP.md
+├── assets/
+│   └── js/
+│       ├── site.js
+│       └── content-research-kit.js
+└── tools/
+    └── content-research-kit/
+        └── index.html
 ```
+
+## Content Research Kit v0.1
+
+Available at `/tools/content-research-kit/`.
+
+- Topic, audience, intent and decision framing.
+- Research source ledger and evidence-strength tracking.
+- Competitor / creator content-pattern analysis.
+- Evidence-backed content brief and quality scoring.
+- Local-browser save and restore.
+- JSON, Markdown and CSV export; print / Save as PDF.
+
+The kit does not automatically verify URLs or factual claims. It is local-first and does not send research data to a NAVID server or a third-party AI service.
 
 ## Local preview
 
-Extract the ZIP and double-click `index.html` in your browser (or open with VS Code Live Server / deploy directly to Cloudflare Pages—no Python or backend server needed). The landing page offers English and فارسی.
+Run from the repository root:
 
-## What is included
+```bash
+python -m http.server 8000
+```
 
-- Professional work: applied AI, content strategy, technical SEO, web engineering, earlier client/employer projects, and education.
-- Independent projects: TTG / n4vv1d, Navid Twin, Living Twin, Titan Triangle shelf concept, Mohtawa GFX, Moonrise, NowBahar, and the botanical journal.
-- Experimental projects are explicitly marked as concept, exploratory, prototype planning, or in development.
-- Persian content is translated directly in the page HTML; there is no partial runtime replacement script. Product names and technical identifiers remain in Latin script.
-- The Persian hero tagline “در مقیاس بزرگ.” uses the same Vazirmatn family, weight, and non-italic treatment as the rest of the Persian hero heading.
-- The site uses one native page scroller. The story and career timeline are normal-flow sections: there are no long ScrollTrigger pin scenes, no nested scroll panels, and no wrapper velocity skew. The decorative WebGL geometry uses triangular meshes and a Valknut-inspired mark in the ambient scene; the Fusion Core card uses a single clean upright triangle in both English and Persian.
+Open `http://127.0.0.1:8000/` and `http://127.0.0.1:8000/tools/content-research-kit/`.
 
-## Public contact
+## Public contact and safety
 
-The separate Navid Sheybani portfolio uses **hi@navidsheybani.ir** as its public email address. navid.win is a separate Naviverse / TTG playground and is not this portfolio. Cloudflare email-forwarding and DNS records are owner-managed; preserve all MX, SPF, DKIM and DMARC records during site or domain changes.
+The confirmed public email is **hi@navidsheybani.ir**. Keep it separate from the navid.win contact address. Preserve all owner-managed MX, SPF, DKIM, DMARC and email-forwarding records. Never commit credentials, API keys or local environment files.
 
-## Before publishing
+## Release discipline
 
-Confirm that `navidsheybani.ir` is the correct domain and that you control its registration and DNS. Review public contact details, project dates, client descriptions, and Persian copy. Follow `CLOUDFLARE-SETUP.md`.
-
-
-## GitHub + Cloudflare Git integration
-
-This repository is a static Cloudflare Pages site. In Cloudflare, create a **new** Pages project using **Connect to Git** and select this repository. Set the production branch to `main`, framework preset to `None`, build command to empty, and build output directory to `/` (the repository root). Do not add `wrangler.toml` or a build step for this static release. Keep the current Direct Upload deployment available until the Git-connected preview is verified.
-
-The `.gitignore` excludes local environment files, Wrangler state, and dependency directories. Never commit API tokens, `.env` files, or Cloudflare credentials.
+- Keep the Persian-light page as the source design.
+- Keep filenames stable; do not create versioned duplicates.
+- Use Git history rather than root-level changelog files.
+- Keep the site static until a backend is specifically justified.
+- A GitHub release candidate is not a verified Cloudflare production deployment.
+- Do not deploy until the preview, mobile layout, route, browser storage and export actions are tested.

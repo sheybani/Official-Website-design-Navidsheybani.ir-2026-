@@ -1,2 +1,4 @@
-/english /en/ 301
-/persian /fa/ 301
+/english https://navid.win/ 301
+/persian / 301
+/en/* https://navid.win/ 301
+/fa/* / 301
