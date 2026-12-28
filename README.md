@@ -29,6 +29,10 @@
         └── index.html
 ```
 
+## Public contact
+
+The confirmed public email address is **hi@navidsheybani.ir**. Keep this portfolio separate from navid.win. Preserve all owner-managed MX, SPF, DKIM, DMARC and email-forwarding records during site work.
+
 ## First native tool
 
 **Content Research Kit v0.1** provides:
